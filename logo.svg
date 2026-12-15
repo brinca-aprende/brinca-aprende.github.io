@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" role="img" aria-label="Brinca &amp; Aprende">
+  <title>Brinca &amp; Aprende - opção A (empilhada)</title>
+  <rect width="800" height="300" rx="24" fill="#FFF8EC"/>
+  <!-- Fonte: Baloo 2 ExtraBold (OFL). Converter texto em curvas na versão final. -->
+  <text x="60" y="130" font-family="'Baloo 2', 'Nunito', Arial, sans-serif" font-weight="800" font-size="104" fill="#1F6F6B">Brinca</text>
+  <text x="60" y="235" font-family="'Baloo 2', 'Nunito', Arial, sans-serif" font-weight="800" font-size="104" fill="#1F6F6B">
+    <tspan fill="#B8472F">&amp;</tspan> Aprende
+  </text>
+  <!-- Selo -->
+  <rect x="560" y="48" width="190" height="52" rx="26" fill="#F2B63D"/>
+  <text x="655" y="85" text-anchor="middle" font-family="'Nunito', Arial, sans-serif" font-weight="800" font-size="30" fill="#2B2A33">4 a 7 anos</text>
+</svg>
