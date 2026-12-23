@@ -218,6 +218,7 @@ footer .linha-ia{color:#CFCBD6}
 .cookies p{margin:0 0 10px}
 .cookies div{display:flex;gap:10px}
 .cookies button{flex:1;font:inherit;font-weight:800;padding:11px 12px;border-radius:12px;border:2px solid var(--verde);cursor:pointer;background:var(--papel);color:var(--verde)}
+@media(max-width:899px){.cookies{bottom:calc(84px + env(safe-area-inset-bottom))}}
 .cookies button.sim{background:var(--verde);color:var(--creme)}
 </style>
 </head>
@@ -491,8 +492,9 @@ function ligaPixel() {
 }
 const aviso = document.getElementById("aviso");
 const escolha = (() => { try { return localStorage.getItem("cookies"); } catch { return null; } })();
-if (escolha === "sim") ligaPixel(); else if (escolha !== "nao") aviso.hidden = false;
-const decide = (v) => { try { localStorage.setItem("cookies", v); } catch {} aviso.hidden = true; if (v === "sim") ligaPixel(); };
+if (escolha === "sim") ligaPixel(); 
+let decidiu = escolha === "sim" || escolha === "nao";
+const decide = (v) => { decidiu = true; try { localStorage.setItem("cookies", v); } catch {} aviso.hidden = true; if (v === "sim") ligaPixel(); };
 document.getElementById("aceitar").onclick = () => decide("sim");
 document.getElementById("recusar").onclick = () => decide("nao");
 // clique em comprar: avisa a Meta (só se a pessoa aceitou)
@@ -504,6 +506,8 @@ const vis = { hero: true, fim: false };
 const io = new IntersectionObserver(es => {
   es.forEach(e => { vis[e.target.dataset.v] = e.isIntersecting; });
   barra.classList.toggle("on", !vis.hero && !vis.fim);
+  // aviso de cookies: nunca cobre um botão de comprar; aparece junto com a barra, acima dela
+  aviso.hidden = decidiu || vis.hero || vis.fim;
 });
 const caixa = document.querySelector(".caixa-preco"); caixa.dataset.v = "hero"; io.observe(caixa);
 const fim = document.getElementById("comprar"); fim.dataset.v = "fim"; io.observe(fim);
