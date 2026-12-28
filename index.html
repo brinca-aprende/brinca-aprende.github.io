@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231F6F6B'/%3E%3Cpath d='M22 48V16h12c7 0 11 3 11 8 0 4-2 6-5 7 4 1 7 4 7 8 0 6-5 9-12 9z' fill='%23FFF8EC'/%3E%3Ccircle cx='50' cy='14' r='6' fill='%23F2B63D'/%3E%3C/svg%3E">
 <link rel="preload" href="fontes/Baloo2-variavel.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fontes/Nunito-variavel.woff" as="font" type="font/woff" crossorigin>
-<!-- Pixel da Meta: só carrega depois que a pessoa toca em "Aceitar" no aviso de cookies (Recusar tem o mesmo tamanho). Política atualizada em 22/12/2026. -->
+<!-- Pixel da Meta: só carrega depois que a pessoa toca em "Aceitar" no aviso de cookies (Recusar tem o mesmo tamanho). -->
 <style>
 @font-face{font-family:"Baloo 2";src:url(fontes/Baloo2-variavel.woff) format("woff");font-weight:400 800;font-display:swap}
 @font-face{font-family:"Nunito";src:url(fontes/Nunito-variavel.woff) format("woff");font-weight:300 900;font-display:swap}
@@ -27,7 +27,7 @@
   --largura:1080px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:120px;-webkit-text-size-adjust:100%}
 body{margin:0;overflow-x:clip;font-family:"Nunito",system-ui,sans-serif;color:var(--tinta);background:var(--creme);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 img{max-width:100%}
 h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.12;margin:0 0 .45em;color:var(--tinta);text-wrap:balance}
@@ -72,7 +72,18 @@ header.topo img{height:44px;width:auto;display:block}
 .hero .grade>*{min-width:0}
 .etiqueta{justify-self:start;display:inline-block;background:var(--sol);color:var(--tinta);font-weight:800;font-size:.84rem;padding:5px 13px;border-radius:99px;margin-bottom:14px}
 .hero h1{margin-bottom:.3em}
-@media(max-width:899px){.hero h1{font-size:clamp(1.85rem,8vw,2.4rem)}.hero .sub{margin-bottom:14px}.hero .pilha{order:1;margin-top:24px}}
+@media(max-width:899px){.hero h1{font-size:clamp(1.85rem,8vw,2.4rem)}.hero .sub{margin-bottom:14px}.hero .sub{order:0}}
+@media(max-width:899px){
+  header.topo{padding:8px 0 4px}header.topo img{height:36px}
+  .hero{padding-top:6px}.etiqueta{font-size:.78rem;padding:3px 11px;margin-bottom:8px}
+  .hero h1{font-size:clamp(1.65rem,7.4vw,2.2rem);margin-bottom:.25em}
+  .hero .sub{font-size:1rem;line-height:1.4;margin-bottom:10px}
+  .hero .pilha{order:0;max-width:none;aspect-ratio:auto;height:146px;overflow:hidden;margin:0 0 8px;padding-top:4px}
+  .hero .pilha img{width:44%}.hero .pilha img:nth-child(1){left:0;top:16px;transform:rotate(-4deg)}
+  .hero .pilha img:nth-child(2){right:0;top:16px;transform:rotate(4deg)}.hero .pilha img:nth-child(3){left:28%;top:6px;transform:none}
+  .hero .pilha .selo-pdf{right:4%;bottom:18px;padding:8px 11px;font-size:.85rem}
+  .hero .caixa-preco{position:relative;z-index:3;padding:12px 16px 14px}.hero .preco strong{font-size:2.2rem}.hero .por-sessao{display:none}
+}
 .hero .sub{font-size:1.1rem;color:var(--tinta-2);max-width:32em;margin-bottom:18px}
 .pilha{position:relative;width:100%;max-width:300px;aspect-ratio:1/.8;margin:2px auto 14px}
 @media(min-width:900px){.pilha{max-width:440px;aspect-ratio:1/.86}}
@@ -214,12 +225,14 @@ footer .linha-ia{color:#CFCBD6}
 @media(min-width:900px){.barra{display:none}footer{padding-bottom:36px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 :focus-visible{outline:3px solid var(--sol);outline-offset:3px;border-radius:6px}
-.cookies{position:fixed;left:12px;right:12px;bottom:12px;max-width:560px;margin:0 auto;background:var(--papel);border:1px solid var(--linha);border-radius:16px;box-shadow:var(--sombra);padding:14px 16px calc(14px + env(safe-area-inset-bottom));z-index:20;font-size:15px;line-height:1.45}
-.cookies p{margin:0 0 10px}
-.cookies div{display:flex;gap:10px}
-.cookies button{flex:1;font:inherit;font-weight:800;padding:11px 12px;border-radius:12px;border:2px solid var(--verde);cursor:pointer;background:var(--papel);color:var(--verde)}
-@media(max-width:899px){.cookies{bottom:calc(84px + env(safe-area-inset-bottom))}}
-.cookies button.sim{background:var(--verde);color:var(--creme)}
+.cookies{position:sticky;top:0;z-index:20;background:var(--papel);border-bottom:1px solid var(--linha);font-size:.82rem;line-height:1.35}
+.cookies[hidden]{display:none}
+.cookies .wrap{display:flex;gap:12px;align-items:center;padding-block:8px}
+.cookies p{margin:0;flex:1}
+.cookies .escolha{display:grid;gap:6px;flex:none}
+@media(min-width:600px){.cookies .escolha{display:flex}}
+.cookies button{font:inherit;font-weight:800;min-height:40px;min-width:92px;padding:6px 12px;border-radius:10px;border:2px solid var(--verde);cursor:pointer;background:var(--papel);color:var(--verde)}
+.rever{font:inherit;background:none;border:0;padding:0;color:#fff;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -239,10 +252,16 @@ footer .linha-ia{color:#CFCBD6}
   <symbol id="i-atencao" viewBox="0 0 24 24"><path d="M12 3l10 18H2z M12 10v5 M12 18v.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
+<div class="cookies" id="aviso" role="region" aria-label="Aviso de cookies" hidden>
+  <div class="wrap">
+    <p>Podemos usar cookies da Meta para medir nossos anúncios? Se você for ao pagamento, a Kiwify avisa a Meta mesmo que recuse aqui. <a href="privacidade.html">Saiba mais</a></p>
+    <div class="escolha"><button type="button" id="recusar">Recusar</button><button type="button" id="aceitar">Aceitar</button></div>
+  </div>
+</div>
+
 <header class="topo">
   <div class="wrap">
     <img src="logo.svg" alt="Brinca & Aprende, 4 a 7 anos" width="146" height="44">
-    <span class="selo-ia">Feito com IA pela equipe</span>
   </div>
 </header>
 
@@ -250,14 +269,14 @@ footer .linha-ia{color:#CFCBD6}
 <section class="hero" aria-labelledby="t-hero">
   <div class="wrap grade">
     <span class="etiqueta">Pré-alfabetização · 4 a 7 anos, com um adulto</span>
-    <h1 id="t-hero">Brincadeiras com sons e letras, prontas pra fazer junto</h1>
+    <h1 id="t-hero">O que fazer com a criança hoje? Já está pronto</h1>
     <div class="pilha" aria-hidden="true">
       <img src="previas/rimas.jpg" alt="" width="640" height="905" fetchpriority="high">
       <img src="previas/cartas.jpg" alt="" width="640" height="905">
       <img src="previas/vogais-a-e.jpg" alt="" width="640" height="905" fetchpriority="high">
       <div class="selo-pdf"><b>24</b>sessões</div>
     </div>
-    <p class="sub">24 sessões em ordem, cada uma com um roteiro do que separar e do que falar. Você lê, separa o pouco que a sessão pede e faz junto.</p>
+    <p class="sub">24 sessões de sons e letras, em PDF. Cada uma diz o que separar e o que falar.</p>
     <div class="caixa-preco">
       <div class="preco"><strong>R$&nbsp;33,90</strong><span>pagamento único, em PDF pra imprimir</span></div>
       <p class="por-sessao">Menos de R$&nbsp;1,50 por sessão, sem mensalidade.</p>
@@ -266,7 +285,24 @@ footer .linha-ia{color:#CFCBD6}
         <li><svg aria-hidden="true"><use href="#i-pdf"/></svg>Acesso imediato depois da aprovação do pagamento</li>
         <li><svg aria-hidden="true"><use href="#i-escudo"/></svg><span>Garantia de 7 dias. <a href="#t-gar">Veja como pedir o reembolso</a>.</span></li>
         <li><svg aria-hidden="true"><use href="#i-cartao"/></svg>Pix ou cartão à vista</li>
+        <li><svg aria-hidden="true"><use href="#i-roteiro"/></svg>Feito com IA pela equipe</li>
       </ul>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="t-previa">
+  <div class="wrap">
+    <span class="olho">Páginas de verdade</span>
+    <h2 id="t-previa">Veja como é o material por dentro</h2>
+    <span class="tracado" aria-hidden="true"></span>
+    <p>Preto e branco, traço simples, pensado para impressora de casa. <span class="dica-arraste">Arraste para o lado →</span></p>
+    <div class="trilho" tabindex="0" aria-label="Prévias de páginas do PDF">
+      <figure><img src="previas/capa.jpg" alt="Capa do material Brinca & Aprende" width="640" height="905" loading="lazy"><figcaption>Capa</figcaption></figure>
+      <figure><img src="previas/rimas.jpg" alt="Página de atividade: ligar as figuras que rimam" width="640" height="905" loading="lazy"><figcaption>Sessão 02 · Quem rima com quem?</figcaption></figure>
+      <figure><img src="previas/vogais-a-e.jpg" alt="Página de atividade: traçar as vogais A e E seguindo setas numeradas" width="640" height="905" loading="lazy"><figcaption>Sessão 09 · Vogais A e E, com setas do traçado</figcaption></figure>
+      <figure><img src="previas/m-e-p.jpg" alt="Página de atividade: circular figuras que começam com M e com P" width="640" height="905" loading="lazy"><figcaption>Sessão 12 · M e P</figcaption></figure>
+      <figure><img src="previas/cartas.jpg" alt="Página de cartas para recortar, com letras e figuras" width="640" height="905" loading="lazy"><figcaption>Cartas para recortar</figcaption></figure>
     </div>
   </div>
 </section>
@@ -311,22 +347,6 @@ footer .linha-ia{color:#CFCBD6}
       </div>
       <figcaption class="sr">Trecho do roteiro da Sessão 01 do material</figcaption>
     </figure>
-  </div>
-</section>
-
-<section aria-labelledby="t-previa">
-  <div class="wrap">
-    <span class="olho">Páginas de verdade</span>
-    <h2 id="t-previa">Veja como é o material por dentro</h2>
-    <span class="tracado" aria-hidden="true"></span>
-    <p>Preto e branco, traço simples, pensado para impressora de casa. <span class="dica-arraste">Arraste para o lado →</span></p>
-    <div class="trilho" tabindex="0" aria-label="Prévias de páginas do PDF">
-      <figure><img src="previas/capa.jpg" alt="Capa do material Brinca & Aprende" width="640" height="905" loading="lazy"><figcaption>Capa</figcaption></figure>
-      <figure><img src="previas/rimas.jpg" alt="Página de atividade: ligar as figuras que rimam" width="640" height="905" loading="lazy"><figcaption>Sessão 02 · Quem rima com quem?</figcaption></figure>
-      <figure><img src="previas/vogais-a-e.jpg" alt="Página de atividade: traçar as vogais A e E seguindo setas numeradas" width="640" height="905" loading="lazy"><figcaption>Sessão 09 · Vogais A e E, com setas do traçado</figcaption></figure>
-      <figure><img src="previas/m-e-p.jpg" alt="Página de atividade: circular figuras que começam com M e com P" width="640" height="905" loading="lazy"><figcaption>Sessão 12 · M e P</figcaption></figure>
-      <figure><img src="previas/cartas.jpg" alt="Página de cartas para recortar, com letras e figuras" width="640" height="905" loading="lazy"><figcaption>Cartas para recortar</figcaption></figure>
-    </div>
   </div>
 </section>
 
@@ -450,7 +470,7 @@ footer .linha-ia{color:#CFCBD6}
     <p><b>Vendedor:</b> Kauã Fernandes Foss · CPF 109.899.809-01</p>
     <p><b>Suporte:</b> <a href="mailto:kauafoss15@gmail.com">kauafoss15@gmail.com</a></p>
     <p>Forma de entrega: arquivo digital (PDF), acesso imediato após a aprovação do pagamento. Preço total: R$&nbsp;33,90. Pagamento: Pix ou cartão à vista.</p>
-    <p><a href="privacidade.html">Política de privacidade</a></p>
+    <p><a href="privacidade.html">Política de privacidade</a> · <button type="button" class="rever" id="rever">Mudar minha escolha de cookies</button></p>
   </div>
 </footer>
 
@@ -459,24 +479,22 @@ footer .linha-ia{color:#CFCBD6}
   <a class="botao comprar" href="#comprar" tabindex="-1">Quero</a>
 </div>
 
-<div class="cookies" id="aviso" role="dialog" aria-label="Aviso de cookies" hidden>
-  <p>Usamos o pixel da Meta (cookies) só para medir nossos anúncios no Instagram: saber se você veio de um anúncio e se comprou. Você decide. <a href="privacidade.html">Saiba mais</a></p>
-  <div><button type="button" id="recusar">Recusar</button><button type="button" class="sim" id="aceitar">Aceitar</button></div>
-</div>
-
 <script>
 // Único lugar para colar o link do checkout (Kiwify, Hotmart...). Vazio = vendas ainda fechadas.
 const CHECKOUT_URL = "https://pay.kiwify.com.br/Fzb5zpL";
 
+const escolha = (() => { try { return localStorage.getItem("cookies-2026-12-28"); } catch { return null; } })();
+
 // Leva a origem do anúncio/direct (utm_*, src, sck) até o checkout, para a Kiwify mostrar de onde veio cada venda.
-function comOrigem(url) {
+// O fbclid (código do clique no anúncio da Meta) só vai junto se a pessoa tocou em "Aceitar".
+function comOrigem(url, aceitou) {
   const daqui = new URLSearchParams(location.search), destino = new URL(url);
-  daqui.forEach((v, k) => { if (/^(utm_\w+|src|sck)$/.test(k)) destino.searchParams.set(k, v); });
+  daqui.forEach((v, k) => { if (/^(utm_\w+|src|sck)$/.test(k) || (aceitou && k === "fbclid")) destino.searchParams.set(k, v); });
   return destino.toString();
 }
 
 document.querySelectorAll(".comprar").forEach(b => {
-  if (CHECKOUT_URL) { b.href = comOrigem(CHECKOUT_URL); b.rel = "noopener"; return; }
+  if (CHECKOUT_URL) { b.href = comOrigem(CHECKOUT_URL, escolha === "sim"); b.rel = "noopener"; return; }
   b.setAttribute("aria-disabled", "true");
   b.addEventListener("click", e => e.preventDefault());
   b.firstChild.textContent = b.closest(".barra") ? "Em breve" : "Vendas abrem em breve ";
@@ -488,29 +506,36 @@ function ligaPixel() {
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
   if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
   t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', PIXEL_ID); fbq('track', 'PageView');
+  fbq('set', 'autoConfig', false, PIXEL_ID); fbq('init', PIXEL_ID); // sem eventos automáticos de clique: só o que a política descreve
+  fbq('track', 'PageView');
+  fbq('track', 'ViewContent', { content_ids: ['Fzb5zpL'], content_type: 'product', content_name: 'Pré-alfabetização 24 sessões', value: 33.90, currency: 'BRL' });
+  if (CHECKOUT_URL) document.querySelectorAll('.comprar').forEach(b => { b.href = comOrigem(CHECKOUT_URL, true); });
 }
 const aviso = document.getElementById("aviso");
-const escolha = (() => { try { return localStorage.getItem("cookies"); } catch { return null; } })();
 if (escolha === "sim") ligaPixel(); 
-let decidiu = escolha === "sim" || escolha === "nao";
-const decide = (v) => { decidiu = true; try { localStorage.setItem("cookies", v); } catch {} aviso.hidden = true; if (v === "sim") ligaPixel(); };
+aviso.hidden = escolha === "sim" || escolha === "nao";
+const decide = (v) => { try { localStorage.setItem("cookies-2026-12-28", v); } catch {} aviso.hidden = true; if (v === "sim") ligaPixel(); };
 document.getElementById("aceitar").onclick = () => decide("sim");
 document.getElementById("recusar").onclick = () => decide("nao");
-// clique em comprar: avisa a Meta (só se a pessoa aceitou)
-document.querySelectorAll(".comprar").forEach(b => b.addEventListener("click", () => { if (window.fbq) fbq("track", "InitiateCheckout", { value: 33.90, currency: "BRL" }); }));
+// mudar a escolha: apaga a resposta e os cookies da Meta deste site, e pergunta de novo
+document.getElementById("rever").onclick = () => {
+  try { localStorage.removeItem("cookies-2026-12-28"); } catch {}
+  ["_fbp", "_fbc"].forEach(c => { document.cookie = c + "=; Max-Age=0; path=/"; document.cookie = c + "=; Max-Age=0; path=/; domain=" + location.hostname; });
+  scrollTo(0, 0); location.reload();
+};
+// InitiateCheckout não sai daqui: a Kiwify já avisa a Meta quando o pagamento abre (antes contava em dobro).
 
-// barra de preço: aparece depois da caixa de preço do topo e some na chamada final
+// barra de preço: aparece quando o botão do topo não está na tela e some na chamada final
 const barra = document.querySelector(".barra");
 const vis = { hero: true, fim: false };
-const io = new IntersectionObserver(es => {
+const olha = es => {
   es.forEach(e => { vis[e.target.dataset.v] = e.isIntersecting; });
   barra.classList.toggle("on", !vis.hero && !vis.fim);
-  // aviso de cookies: nunca cobre um botão de comprar; aparece junto com a barra, acima dela
-  aviso.hidden = decidiu || vis.hero || vis.fim;
-});
-const caixa = document.querySelector(".caixa-preco"); caixa.dataset.v = "hero"; io.observe(caixa);
-const fim = document.getElementById("comprar"); fim.dataset.v = "fim"; io.observe(fim);
+};
+// o botão do topo só conta como visível com 90% dele na tela (celular baixo mostra a barra logo)
+const ioTopo = new IntersectionObserver(olha, { threshold: .9 }), ioFim = new IntersectionObserver(olha);
+const caixa = document.querySelector(".hero .comprar"); caixa.dataset.v = "hero"; ioTopo.observe(caixa);
+const fim = document.getElementById("comprar"); fim.dataset.v = "fim"; ioFim.observe(fim);
 </script>
 </body>
 </html>
