@@ -486,10 +486,24 @@ const CHECKOUT_URL = "https://pay.kiwify.com.br/Fzb5zpL";
 const escolha = (() => { try { return localStorage.getItem("cookies-2026-12-28"); } catch { return null; } })();
 
 // Leva a origem do anúncio/direct (utm_*, src, sck) até o checkout, para a Kiwify mostrar de onde veio cada venda.
-// O fbclid (código do clique no anúncio da Meta) só vai junto se a pessoa tocou em "Aceitar".
+// O fbclid (código do clique no anúncio da Meta) só é guardado e só vai junto se a pessoa tocou em "Aceitar".
+// Fica no sessionStorage só durante a visita, para não sumir se ela abrir a política e voltar. O fbclid pode ser dado pessoal: nunca guardar sem aceite.
+const ORIGEM = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "src", "sck", "fbclid"];
+function origem(aceitou) {
+  const daqui = new URLSearchParams(location.search);
+  let o = {};
+  ORIGEM.forEach(k => { if (daqui.get(k)) o[k] = daqui.get(k); });
+  try {
+    if (!Object.keys(o).length) o = JSON.parse(sessionStorage.getItem("origem")) || {};
+    if (!aceitou) delete o.fbclid;
+    if (Object.keys(o).length) sessionStorage.setItem("origem", JSON.stringify(o));
+  } catch {}
+  if (!aceitou) delete o.fbclid;
+  return o;
+}
 function comOrigem(url, aceitou) {
-  const daqui = new URLSearchParams(location.search), destino = new URL(url);
-  daqui.forEach((v, k) => { if (/^(utm_\w+|src|sck)$/.test(k) || (aceitou && k === "fbclid")) destino.searchParams.set(k, v); });
+  const destino = new URL(url), o = origem(aceitou);
+  ORIGEM.forEach(k => { if (o[k] && !destino.searchParams.has(k)) destino.searchParams.set(k, o[k]); }); // não troca o que o link já tem
   return destino.toString();
 }
 
@@ -501,14 +515,16 @@ document.querySelectorAll(".comprar").forEach(b => {
 });
 
 // Pixel da Meta: carrega só com o "Aceitar". A escolha fica guardada neste aparelho.
-const PIXEL_ID = "29846309158319459";
+const META_PIXEL_ID = "29846309158319459";
+const PRODUTO = { content_ids: ["brinca-aprende-24-sessoes"], content_name: "Brinca & Aprende — 24 sessões", content_type: "product", value: 33.90, currency: "BRL" };
 function ligaPixel() {
+  if (window.fbq) return; // nunca liga duas vezes na mesma página
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
   if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
   t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  fbq('set', 'autoConfig', false, PIXEL_ID); fbq('init', PIXEL_ID); // sem eventos automáticos de clique: só o que a política descreve
+  fbq('set', 'autoConfig', false, META_PIXEL_ID); fbq('init', META_PIXEL_ID); // sem eventos automáticos de clique: só o que a política descreve
   fbq('track', 'PageView');
-  fbq('track', 'ViewContent', { content_ids: ['Fzb5zpL'], content_type: 'product', content_name: 'Pré-alfabetização 24 sessões', value: 33.90, currency: 'BRL' });
+  fbq('track', 'ViewContent', PRODUTO);
   if (CHECKOUT_URL) document.querySelectorAll('.comprar').forEach(b => { b.href = comOrigem(CHECKOUT_URL, true); });
 }
 const aviso = document.getElementById("aviso");
@@ -519,11 +535,20 @@ document.getElementById("aceitar").onclick = () => decide("sim");
 document.getElementById("recusar").onclick = () => decide("nao");
 // mudar a escolha: apaga a resposta e os cookies da Meta deste site, e pergunta de novo
 document.getElementById("rever").onclick = () => {
-  try { localStorage.removeItem("cookies-2026-12-28"); } catch {}
+  try { localStorage.removeItem("cookies-2026-12-28"); sessionStorage.removeItem("origem"); } catch {}
   ["_fbp", "_fbc"].forEach(c => { document.cookie = c + "=; Max-Age=0; path=/"; document.cookie = c + "=; Max-Age=0; path=/; domain=" + location.hostname; });
   scrollTo(0, 0); location.reload();
 };
-// InitiateCheckout não sai daqui: a Kiwify já avisa a Meta quando o pagamento abre (antes contava em dobro).
+// CliqueComprar: só para quem aceitou. Não segura a ida ao pagamento; toques repetidos em 2 s contam uma vez.
+let ultimoClique = -Infinity;
+document.querySelectorAll(".comprar").forEach(b => b.addEventListener("click", () => {
+  if (!CHECKOUT_URL || !window.fbq || performance.now() - ultimoClique < 2000) return;
+  ultimoClique = performance.now();
+  const posicao = b.closest(".barra") ? "barra" : b.closest(".final") ? "final" : "topo";
+  const id = "clique-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10); // um código novo por clique
+  fbq("trackCustom", "CliqueComprar", { ...PRODUTO, cta_position: posicao }, { eventID: id });
+}));
+// InitiateCheckout e Purchase não saem daqui: a Kiwify já avisa a Meta quando o pagamento abre (antes contava em dobro).
 
 // barra de preço: aparece quando o botão do topo não está na tela e some na chamada final
 const barra = document.querySelector(".barra");
